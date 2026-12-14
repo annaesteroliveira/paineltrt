@@ -43,7 +43,7 @@ async function importPack(file,msgEl){
 }
 function packCard(){
   if(PACK) return "";
-  return `<div class="card qpack"><b>Importe o pacote de estudos</b><p class="note" style="margin:4px 0 8px">O arquivo <i>pacote_estudos_TRT8.json</i> traz as 9.002 questões comentadas da PasseiApostilas e os simulados 1, 3, 4, 5 e 6. Ele fica guardado só neste aparelho e funciona sem internet. Enquanto isso, estão disponíveis as provas reais da FCC, os exercícios do material 16 e o Simulado 2.</p>
+  return `<div class="card qpack"><b>Importe o pacote de estudos</b><p class="note" style="margin:4px 0 8px">O arquivo <i>pacote_estudos_TRT8.json</i> traz as 9.002 questões comentadas da PasseiApostilas e o Simulado de treino 1 e os quatro simulados valendo. Ele fica guardado só neste aparelho e funciona sem internet. Enquanto isso, estão disponíveis as provas reais da FCC, os exercícios do material 16 e o Simulado de treino 2.</p>
   <label class="btn" style="display:inline-flex;cursor:pointer">Importar pacote<input type="file" accept=".json,application/json" hidden data-pack></label> <span class="saved" data-packmsg>${esc(PACKMSG)}</span></div>`;
 }
 document.addEventListener("change",e=>{ if(e.target.matches("input[data-pack]")){ const f=e.target.files[0]; const m=e.target.closest(".card").querySelector("[data-packmsg]"); if(f) importPack(f,m); } });
@@ -188,7 +188,7 @@ renderSim = function(){
     else if(st&&st.fim) h=`<button type="button" class="btn ghost" data-sim="${id}" data-modo="rev">Ver correção</button>`;
     else h=`<button type="button" class="btn" data-sim="${id}" data-modo="run">${st&&Object.keys(st.ans).length?`Continuar (${Object.keys(st.ans).length}/${src.q.length})`:"Resolver no app"}</button>`;
     tr.insertAdjacentHTML("beforeend",`<td>${h}</td>`); });
-  el.insertAdjacentHTML("beforeend",`${PACK?"":packCard()}<p class="note">Ao entregar um simulado resolvido no app, os acertos gerais e específicos entram automaticamente nesta tabela, as respostas passam a contar no desempenho por matéria e você pode enviar cada erro ao caderno com o motivo e a sua anotação. A nota da discursiva continua sendo lançada à mão. Fontes: Simulado 2, prova FCC do TRT4 de 2022; Simulados 1, 3, 4, 5 e 6, simulados PasseiApostilas 01 a 05 (modelo TRT8, 20 gerais e 40 específicas).</p>`);
+  el.insertAdjacentHTML("beforeend",`${PACK?"":packCard()}<p class="note">Ao entregar um simulado resolvido no app, os acertos gerais e específicos entram automaticamente nesta tabela, as respostas passam a contar no desempenho por matéria e você pode enviar cada erro ao caderno com o motivo e a sua anotação. A nota da discursiva continua sendo lançada à mão. Os dois primeiros são simulados de treino; os quatro seguintes, a partir de 20/12, são os simulados valendo. Fontes: Simulado de treino 1 e simulados valendo 1 a 4, simulados PasseiApostilas 01 a 05 (modelo TRT8, 20 gerais e 40 específicas); Simulado de treino 2, prova FCC do TRT4 de 2022.</p>`);
 };
 document.addEventListener("click",e=>{
   const b=e.target.closest("#v-simulados [data-sim]"); if(!b) return;
