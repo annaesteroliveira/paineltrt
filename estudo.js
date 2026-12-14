@@ -17,6 +17,7 @@ function indexAll(){
   const add=list=>list.forEach(q=>QMAP[q.id]=q);
   if(PUB){ add(PUB.banco); Object.values(PUB.simulados).forEach(s=>add(s.q)); }
   if(PACK){ add(PACK.banco); Object.values(PACK.simulados).forEach(s=>add(s.q)); }
+  const QD=(typeof DATA!=="undefined"&&DATA.qd)||{}; for(const id in QMAP){ const q=QMAP[id]; if(q._d0===undefined){ q._d0=q.d||null; if(q.d) q.d=QD[q.d+"|"+q.m]||QD[q.d]||q.d; } }
   BANCO=null;
 }
 let BANCO=null;
