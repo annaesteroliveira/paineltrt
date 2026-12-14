@@ -2,7 +2,7 @@
 var QST = { r:{}, sim:{}, motivos:null };
 var PUB = null, PACK = null, QMAP = {}, PACKMSG = "";
 const MOTIVOS_PADRAO = ["Chutei","Não estudei o suficiente","Confundi institutos","Não lembrei a letra da lei","Li o enunciado com pressa","Faltou tempo"];
-const FONTES = {fcc:"Provas FCC reais", au:"Exercícios do material 16", pa:"PasseiApostilas comentadas"};
+const FONTES = {fcc:"Provas FCC reais", in:"Inéditas: lei + súmula + caso", au:"Exercícios do material 16", pa:"PasseiApostilas comentadas"};
 const L5 = ["A","B","C","D","E"];
 (function(){ const st=window.__ST||{}; if(st.questoes) QST=Object.assign(QST, st.questoes); if(!Array.isArray(QST.motivos)) QST.motivos=MOTIVOS_PADRAO.slice(); for(const k in QST.sim){ const st=QST.sim[k]; if(st&&st.t0) st.t0=null; } })();
 function motivos(){ return QST.motivos&&QST.motivos.length?QST.motivos:MOTIVOS_PADRAO; }
